@@ -1,38 +1,147 @@
-.App {
-  text-align: center;
-}
-
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+body {
+      /* background: linear-gradient(to top, #00ccff 0%, #000000 100%); */
+    /* background: linear-gradient(to bottom, #00ccff 0%, #000000 100%); */
+  background-color: #13e4e8;
+  /* background: linear-gradient(to top, #00ffff 0%, #0066cc 100%); */
   min-height: 100vh;
+  font-family: "Montserrat", sans-serif;
+}
+
+/* Glassmorphism Card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+/* Logo */
+.logo-text {
+  color: #00ffff;
+  font-weight: 700;
+  text-shadow: 0 4px 12px rgba(0, 255, 255, 0.3);
+}
+
+/* Buttons */
+.btn-add {
+  background-color: #00c6ff;
+  color: #fff;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-add:hover {
+  background-color: #0099cc;
+  transform: scale(1.05);
+}
+
+.btn-logout {
+  background-color: #ff6b6b;
+  color: #fff;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-logout:hover {
+  background-color: #e63946;
+  transform: scale(1.05);
+}
+
+.btn-search {
+  background: #00ffff;
+  color: #0066cc;
+}
+
+.btn-search:hover {
+  background: #00c6ff;
+  color: #fff;
+}
+
+/* Task Cards */
+.task-card {
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
 }
 
-.App-link {
-  color: #61dafb;
+.task-card:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
 }
 
-@keyframes App-logo-spin {
+.task-text {
+  flex-grow: 1;
+  color: #fff;
+  font-weight: 500;
+}
+
+.task-actions i {
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.edit-icon {
+  color: #ffc107;
+}
+
+.edit-icon:hover {
+  color: #ffda44;
+  transform: scale(1.2);
+}
+
+.delete-icon {
+  color: #ff6b6b;
+}
+
+.delete-icon:hover {
+  color: #ff4757;
+  transform: scale(1.2);
+}
+
+/* Check Button */
+.check-btn {
+  cursor: pointer;
+}
+
+.check-icon {
+  font-size: 1.3rem;
+  color: #00ffff;
+}
+
+/* Animations */
+@keyframes slideUp {
   from {
-    transform: rotate(0deg);
+    opacity: 0;
+    transform: translateY(20px);
   }
   to {
-    transform: rotate(360deg);
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-up {
+  animation: slideUp 0.5s ease forwards;
+}
+
+.animated-logo {
+  animation: zoomIn 0.6s ease-in-out;
+}
+
+@keyframes zoomIn {
+  0% {
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
   }
 }
